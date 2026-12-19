@@ -8,13 +8,12 @@
     <meta name="description"
         content="CCS Dress — Streetwear minimalista con propósito. Colecciones Calvary, Cross y Salvation." />
 
-    <!-- Favicon (ícono en la pestaña del navegador) -->
+    <!-- Favicon -->
     <link rel="icon" type="image/png" href="imagenes/Logo_Final-02.png" />
 
-    <!-- Vista previa al compartir en WhatsApp / Instagram -->
+    <!-- Vista previa en WhatsApp / Instagram -->
     <meta property="og:title" content="CCS — Calvary · Cross · Salvation" />
-    <meta property="og:description"
-        content="Streetwear minimalista con propósito. Cortes oversize, boxy, femeninos y unisex." />
+    <meta property="og:description" content="Un diseño con propósito. Cortes oversize, boxy, femeninos y unisex." />
     <meta property="og:image" content="imagenes/FOTO_PORTADA.png" />
     <meta property="og:type" content="website" />
 
@@ -85,7 +84,7 @@
 
 <body class="font-sans antialiased selection:bg-brand-brown selection:text-white">
 
-    <!-- ==================== NAVBAR ADAPTATIVA (MÓVIL + PC) ==================== -->
+    <!-- ==================== NAVBAR ==================== -->
     <header id="navbar"
         class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-white/95 text-brand-black border-b border-black/10 backdrop-blur-md md:bg-transparent md:text-white md:border-transparent md:backdrop-blur-none">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 md:h-16 flex items-center justify-between">
@@ -118,7 +117,7 @@
         </div>
     </header>
 
-    <!-- ==================== MENÚ MÓVIL DESLIZABLE ==================== -->
+    <!-- ==================== MENÚ MÓVIL ==================== -->
     <div id="mobile-menu-overlay" onclick="toggleMobileMenu(false)"
         class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden md:hidden"></div>
     <aside id="mobile-menu"
@@ -169,7 +168,7 @@
         </div>
     </aside>
 
-    <!-- ==================== PORTADA SLIDER RESPONSIVE ==================== -->
+    <!-- ==================== PORTADA SLIDER ==================== -->
     <section id="top"
         class="relative w-full mt-14 md:mt-0 aspect-[16/10] sm:aspect-[16/9] md:aspect-auto md:h-[85vh] lg:h-screen overflow-hidden bg-brand-black select-none">
         <div id="hero-track" class="flex h-full transition-transform duration-700 ease-out touch-pan-y">
@@ -236,7 +235,7 @@
         </div>
     </section>
 
-    <!-- ==================== BARRA DE FILTROS STICKY ==================== -->
+    <!-- ==================== FILTROS STICKY ==================== -->
     <div id="catalogo" class="sticky top-14 md:top-16 z-30 bg-brand-white/95 backdrop-blur-md border-b border-black/10">
         <div
             class="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
@@ -264,12 +263,12 @@
                 <span id="collection-subtitle"
                     class="uppercase tracking-[0.14em] text-brand-brown font-medium truncate">All Collections</span>
                 <span class="hidden sm:inline">·</span>
-                <span id="product-count" class="whitespace-nowrap">4 items</span>
+                <span id="product-count" class="whitespace-nowrap">10 items</span>
             </div>
         </div>
     </div>
 
-    <!-- ==================== GRILLA DE PRODUCTOS (MOCKUP -> PERSONA) ==================== -->
+    <!-- ==================== GRILLA DE PRODUCTOS ==================== -->
     <main class="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-14 min-h-[60vh]">
         <div id="product-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-x-3.5 gap-y-8 sm:gap-x-6 sm:gap-y-12"></div>
     </main>
@@ -330,7 +329,7 @@
         </div>
     </footer>
 
-    <!-- ==================== MODAL DE PRODUCTO (GALERÍA 4 FOTOS + TALLES + GUÍA) ==================== -->
+    <!-- ==================== MODAL DE PRODUCTO ==================== -->
     <div id="product-modal" onclick="handleModalBackdrop(event)"
         class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm sm:p-4">
         <div
@@ -374,6 +373,14 @@
                     <p id="modal-price" class="mt-3 sm:mt-4 text-lg font-semibold text-brand-black"></p>
                     <p id="modal-desc" class="mt-3 text-xs text-neutral-600 leading-relaxed"></p>
 
+                    <!-- Selector de color (solo en productos con variantes) -->
+                    <div id="modal-color-wrapper" class="hidden mt-5">
+                        <span class="block text-[11px] uppercase tracking-[0.2em] text-neutral-500 mb-2">
+                            Color: <strong id="modal-color-name" class="text-brand-black"></strong>
+                        </span>
+                        <div id="color-options" class="flex items-center gap-2.5"></div>
+                    </div>
+
                     <div class="mt-5 sm:mt-6">
                         <div class="flex items-center justify-between mb-2.5">
                             <span class="text-[11px] uppercase tracking-[0.2em] text-neutral-500">Seleccioná
@@ -385,7 +392,7 @@
                         </div>
                         <div id="size-options" class="grid grid-cols-5 gap-2"></div>
 
-                        <!-- Tabla desplegable de medidas -->
+                        <!-- Tabla de medidas -->
                         <div id="size-guide-box"
                             class="hidden mt-3 p-3 bg-brand-cream/70 border border-black/10 text-[11px]">
                             <p id="size-guide-title"
@@ -413,13 +420,13 @@
         </div>
     </div>
 
-    <!-- ==================== CARRITO LATERAL PROFESIONAL ==================== -->
+    <!-- ==================== CARRITO LATERAL ==================== -->
     <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm hidden">
     </div>
     <aside id="cart-drawer"
         class="fixed top-0 right-0 z-50 h-[100dvh] w-full max-w-[440px] bg-white text-brand-black shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
 
-        <!-- PASO 1: VISTA DE CARRITO -->
+        <!-- PASO 1: CARRITO -->
         <div id="cart-step-1" class="flex flex-col h-full">
             <div class="px-5 pt-5 pb-3 flex items-center justify-between">
                 <h3 class="text-sm font-bold tracking-[0.08em] uppercase">Tu Carrito</h3>
@@ -431,7 +438,7 @@
                 </button>
             </div>
 
-            <!-- Barra de envío gratis -->
+            <!-- Barra envío gratis -->
             <div class="px-5 pb-3">
                 <p id="shipping-goal-text"
                     class="text-[11px] text-center uppercase tracking-[0.04em] text-neutral-800 mb-2">
@@ -451,7 +458,7 @@
                 </div>
             </div>
 
-            <!-- Franja de 3 beneficios -->
+            <!-- Beneficios -->
             <div
                 class="px-4 py-2.5 border-y border-neutral-200 grid grid-cols-3 gap-2 text-[9px] sm:text-[10px] uppercase tracking-[0.04em] text-neutral-700">
                 <div class="flex items-center justify-center gap-1.5">
@@ -480,10 +487,10 @@
                 </div>
             </div>
 
-            <!-- Lista de productos en el carrito -->
+            <!-- Ítems -->
             <div id="cart-items" class="flex-1 overflow-y-auto overscroll-contain px-5 py-4 space-y-5"></div>
 
-            <!-- Zona inferior fija -->
+            <!-- Pie del carrito -->
             <div class="px-5 pt-3.5 pb-5 border-t border-neutral-200 bg-white space-y-3">
                 <div class="flex items-center gap-3">
                     <label for="shipping-province"
@@ -547,7 +554,7 @@
             </div>
         </div>
 
-        <!-- PASO 2: DATOS DE ENVÍO Y PAGO -->
+        <!-- PASO 2: CHECKOUT -->
         <div id="cart-step-2" class="hidden flex-col h-full">
             <div class="px-5 py-4 border-b border-neutral-200 flex items-center justify-between">
                 <button onclick="backToCartStep()"
@@ -634,15 +641,15 @@
 
     <!-- ==================== JAVASCRIPT ==================== -->
     <script>
-        // ---------- CONFIGURACIÓN DE TIENDA ----------
+        // ---------- CONFIGURACIÓN ----------
         const FREE_SHIPPING_THRESHOLD = 80000;
-        const WHATSAPP_NUMBER = '5491100000000'; // Reemplazá por tu número real (sin + ni espacios)
+        const WHATSAPP_NUMBER = '5491100000000'; // Tu número real (sin + ni espacios)
         const COUPONS = {
             CCS10: 0.10,
             CCS15: 0.15,
         };
 
-        // Guía de talles por colección (editá los cm según tus remeras reales)
+        // Guía de talles por colección
         const sizeCharts = {
             calvary: {
                 title: 'Calvary · Corte boxy ',
@@ -653,7 +660,6 @@
                     ['XL', '64 cm', '65 cm'],
                     ['XXL', '66 cm', '69 cm'],
                 ],
-
             },
             cross: {
                 title: 'Cross · Corte Mujer Boxy',
@@ -677,8 +683,9 @@
             },
         };
 
-        // ---------- 1. CATÁLOGO REAL CCS ----------
+        // ---------- 1. CATÁLOGO CCS ----------
         const products = [
+            // --- CALVARY ---
             {
                 id: 1,
                 name: 'In Progress Tee',
@@ -714,6 +721,40 @@
                 ],
             },
             {
+                id: 6,
+                name: 'Christ Is Coming Tee',
+                category: 'calvary',
+                categoryLabel: 'Calvary',
+                fit: 'Boxy · Sand / Off-White',
+                price: 25000,
+                description: 'Remera arena corte boxy con detalle ":)" rojo en el frente y estampa en espalda "CHRIST_ IS COMING".',
+                toggleLabel: 'Ver espalda',
+                mockup: 'imagenes/06.png',
+                model: 'imagenes/06b.png',
+                gallery: [
+                    { src: 'imagenes/06.png', label: 'Mockup · Frente' },
+                    { src: 'imagenes/06b.png', label: 'Mockup · Espalda' },
+                ],
+            },
+            {
+                id: 7,
+                name: 'Unmoved Tee',
+                category: 'calvary',
+                categoryLabel: 'Calvary',
+                fit: 'Boxy · Brown',
+                price: 25000,
+                description: 'Remera marrón chocolate corte boxy con estampa minimalista "UNMOVED" en el pecho y espalda lisa.',
+                toggleLabel: 'Ver espalda',
+                mockup: 'imagenes/09.png',
+                model: 'imagenes/09b.png',
+                gallery: [
+                    { src: 'imagenes/09.png', label: 'Mockup · Frente' },
+                    { src: 'imagenes/09b.png', label: 'Mockup · Espalda' },
+                ],
+            },
+
+            // --- CROSS ---
+            {
                 id: 3,
                 name: 'God Has A Plan Tee',
                 category: 'cross',
@@ -731,6 +772,40 @@
                 ],
             },
             {
+                id: 8,
+                name: 'Para Crear Tee',
+                category: 'cross',
+                categoryLabel: 'Cross',
+                fit: 'Women · Boxy Sand',
+                price: 25000,
+                description: 'Remera arena corte femenino boxy con detalle ":)" en el pecho y estampa en espalda "propósito pasión PARA CREAR".',
+                toggleLabel: 'Ver espalda',
+                mockup: 'imagenes/07.png',
+                model: 'imagenes/07b.png',
+                gallery: [
+                    { src: 'imagenes/07.png', label: 'Mockup · Frente' },
+                    { src: 'imagenes/07b.png', label: 'Mockup · Espalda' },
+                ],
+            },
+            {
+                id: 9,
+                name: 'Made For More Tee',
+                category: 'cross',
+                categoryLabel: 'Cross',
+                fit: 'Women · Boxy White',
+                price: 25000,
+                description: 'Remera blanca corte femenino boxy con estampa frontal "made for more" y espalda lisa.',
+                toggleLabel: 'Ver espalda',
+                mockup: 'imagenes/08.png',
+                model: 'imagenes/08b.png',
+                gallery: [
+                    { src: 'imagenes/08.png', label: 'Mockup · Frente' },
+                    { src: 'imagenes/08b.png', label: 'Mockup · Espalda' },
+                ],
+            },
+
+            // --- SALVATION ---
+            {
                 id: 4,
                 name: 'Cielo Tee',
                 category: 'salvation',
@@ -747,6 +822,56 @@
                     { src: 'imagenes/04Im2.png', label: 'Puesta · Espalda' },
                 ],
             },
+            {
+                id: 5,
+                name: 'Propósito & Pasión Tee',
+                category: 'salvation',
+                categoryLabel: 'Salvation',
+                fit: 'Oversize Unisex · Red / Black',
+                price: 25000,
+                description: 'Remera corte oversize unisex con logo CCS Dress en el frente y estampa en espalda "Propósito · Pasión". Elegí entre rojo o negro.',
+                toggleLabel: 'Ver espalda',
+                variants: [
+                    {
+                        name: 'Rojo',
+                        hex: '#DC1414',
+                        fit: 'Oversize Unisex · Rojo',
+                        mockup: 'imagenes/05.png',
+                        model: 'imagenes/05b.png',
+                        gallery: [
+                            { src: 'imagenes/05.png', label: 'Rojo · Frente' },
+                            { src: 'imagenes/05b.png', label: 'Rojo · Espalda' },
+                        ],
+                    },
+                    {
+                        name: 'Negro',
+                        hex: '#141414',
+                        fit: 'Oversize Unisex · Negro',
+                        mockup: 'imagenes/05A.png',
+                        model: 'imagenes/05AB.png',
+                        gallery: [
+                            { src: 'imagenes/05A.png', label: 'Negro · Frente' },
+                            { src: 'imagenes/05AB.png', label: 'Negro · Espalda' },
+                        ],
+                    },
+                ],
+            },
+            {
+                id: 10,
+                name: '@theCreation Black Tee',
+                category: 'salvation',
+                categoryLabel: 'Salvation',
+                fit: 'Oversize Unisex · Black',
+                price: 25000,
+                description: 'Remera negra corte oversize unisex con logo CCS en el pecho y estampa en espalda "@theCreation 26 — effort, courage, and faith".',
+                toggleLabel: 'Ver espalda',
+                mockup: 'imagenes/02A.png',
+                model: 'imagenes/02AB.png',
+                gallery: [
+                    { src: 'imagenes/02A.png', label: 'Mockup · Frente' },
+                    { src: 'imagenes/02AB.png', label: 'Mockup · Espalda' },
+                ],
+            },
         ];
 
         const collectionMeta = {
@@ -759,10 +884,19 @@
         const sizes = ['S', 'M', 'L', 'XL', 'XXL'];
         let currentFilter = 'all';
         let selectedProduct = null;
+        let selectedVariantIndex = 0;
         let selectedSize = 'M';
         let currentModalImg = 0;
         let appliedCoupon = null;
+        const cardVariantState = {};
         let cart = loadCart();
+
+        function getActiveVariant(product, variantIdx = 0) {
+            if (product.variants && product.variants.length > 0) {
+                return product.variants[variantIdx] || product.variants[0];
+            }
+            return product;
+        }
 
         function loadCart() {
             try {
@@ -809,7 +943,7 @@
             selectCollection(filter);
         }
 
-        // ---------- 3. SLIDER AUTOMÁTICO DE PORTADA ----------
+        // ---------- 3. SLIDER DE PORTADA ----------
         const SLIDE_INTERVAL = 4000;
         const totalSlides = 3;
         let currentSlide = 0;
@@ -867,7 +1001,7 @@
             }
         });
 
-        // ---------- 4. NAVBAR Y LOGO ADAPTATIVOS AL SCROLL ----------
+        // ---------- 4. NAVBAR ADAPTATIVA ----------
         const navbar = document.getElementById('navbar');
         const navbarLogo = document.getElementById('navbar-logo');
 
@@ -882,13 +1016,36 @@
         }
         window.addEventListener('scroll', updateNavbar, { passive: true });
 
-        // ---------- 5. RENDER Y FILTRADO DE PRODUCTOS ----------
+        // ---------- 5. GRILLA Y VARIANTES DE COLOR ----------
         function toggleCardPreview(event, cardId) {
             event.stopPropagation();
+            const product = products.find((p) => p.id === cardId);
             const card = document.getElementById(`card-${cardId}`);
             const btn = document.getElementById(`toggle-btn-${cardId}`);
             const isShowingModel = card.classList.toggle('show-model');
-            btn.textContent = isShowingModel ? 'Mockup' : 'Ver puesta';
+            const defaultLabel = product?.toggleLabel || 'Ver puesta';
+            btn.textContent = isShowingModel ? 'Frente' : defaultLabel;
+        }
+
+        function selectCardVariant(event, productId, variantIdx) {
+            event.stopPropagation();
+            const product = products.find((p) => p.id === productId);
+            if (!product || !product.variants) return;
+
+            cardVariantState[productId] = variantIdx;
+            const active = getActiveVariant(product, variantIdx);
+            const card = document.getElementById(`card-${productId}`);
+            if (!card) return;
+
+            card.querySelector('.mockup-layer').src = active.mockup;
+            card.querySelector('.model-layer').src = active.model;
+            card.querySelector('.card-fit-label').textContent = active.fit || product.fit;
+
+            card.querySelectorAll('.card-swatch').forEach((btn, idx) => {
+                btn.classList.toggle('ring-2', idx === variantIdx);
+                btn.classList.toggle('ring-offset-1', idx === variantIdx);
+                btn.classList.toggle('ring-brand-black', idx === variantIdx);
+            });
         }
 
         function renderProducts(filter = 'all') {
@@ -907,19 +1064,44 @@
 
             const grid = document.getElementById('product-grid');
             grid.innerHTML = filtered
-                .map(
-                    (p) => `
+                .map((p) => {
+                    const vIdx = cardVariantState[p.id] || 0;
+                    const active = getActiveVariant(p, vIdx);
+                    const toggleText = p.toggleLabel || 'Ver puesta';
+
+                    const swatchesHtml = p.variants
+                        ? `
+                        <div class="flex items-center gap-2 mt-2">
+                            ${p.variants
+                            .map(
+                                (v, idx) => `
+                                <button
+                                    type="button"
+                                    title="${v.name}"
+                                    aria-label="Color ${v.name}"
+                                    onclick="selectCardVariant(event, ${p.id}, ${idx})"
+                                    style="background-color: ${v.hex};"
+                                    class="card-swatch w-4 h-4 rounded-full border border-black/25 transition ${idx === vIdx ? 'ring-2 ring-offset-1 ring-brand-black' : 'hover:scale-110'
+                                    }"
+                                ></button>
+                            `
+                            )
+                            .join('')}
+                        </div>`
+                        : '';
+
+                    return `
           <article id="card-${p.id}" onclick="openModal(${p.id})" class="product-card group cursor-pointer flex flex-col">
             <div class="relative aspect-[4/5] bg-black overflow-hidden">
               <img
-                src="${p.mockup}"
+                src="${active.mockup}"
                 alt="${p.name} mockup"
                 loading="lazy"
-                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                class="mockup-layer w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
               />
               <img
-                src="${p.model}"
-                alt="${p.name} puesta"
+                src="${active.model}"
+                alt="${p.name} vista alternativa"
                 loading="lazy"
                 class="model-layer absolute inset-0 w-full h-full object-cover object-center opacity-0 md:group-hover:opacity-100 transition-opacity duration-500"
               />
@@ -931,7 +1113,7 @@
                 type="button"
                 onclick="toggleCardPreview(event, ${p.id})"
                 class="md:hidden absolute bottom-2.5 left-2.5 z-10 px-2.5 py-1 bg-black/65 text-white text-[10px] uppercase tracking-[0.14em] backdrop-blur-sm">
-                Ver puesta
+                ${toggleText}
               </button>
               <button
                 type="button"
@@ -945,13 +1127,14 @@
             <div class="mt-2.5 sm:mt-3 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-0.5 sm:gap-2">
               <div class="min-w-0">
                 <h3 class="text-xs sm:text-[13px] uppercase tracking-[0.06em] font-medium text-brand-black group-hover:text-brand-brown transition truncate">${p.name}</h3>
-                <p class="text-[11px] text-neutral-500 mt-0.5 truncate">${p.fit}</p>
+                <p class="card-fit-label text-[11px] text-neutral-500 mt-0.5 truncate">${active.fit || p.fit}</p>
+                ${swatchesHtml}
               </div>
               <span class="text-xs sm:text-[13px] font-semibold text-brand-black whitespace-nowrap mt-0.5 sm:mt-0">${formatARS(p.price)}</span>
             </div>
           </article>
-        `
-                )
+        `;
+                })
                 .join('');
         }
 
@@ -964,20 +1147,22 @@
             document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // ---------- 6. MODAL CON GALERÍA DE 4 FOTOS + GUÍA DE TALLES ----------
+        // ---------- 6. MODAL DE PRODUCTO ----------
         function openModal(id) {
             selectedProduct = products.find((p) => p.id === id);
             if (!selectedProduct) return;
+            selectedVariantIndex = cardVariantState[id] || 0;
             selectedSize = 'M';
             currentModalImg = 0;
 
+            const active = getActiveVariant(selectedProduct, selectedVariantIndex);
+
             document.getElementById('modal-category').textContent = selectedProduct.categoryLabel;
             document.getElementById('modal-title').textContent = selectedProduct.name;
-            document.getElementById('modal-fit').textContent = selectedProduct.fit;
+            document.getElementById('modal-fit').textContent = active.fit || selectedProduct.fit;
             document.getElementById('modal-price').textContent = formatARS(selectedProduct.price);
             document.getElementById('modal-desc').textContent = selectedProduct.description;
 
-            // Carga guía de talles correspondiente y la mantiene colapsada al abrir
             const guideBox = document.getElementById('size-guide-box');
             guideBox.classList.add('hidden');
             const chart = sizeCharts[selectedProduct.category] || sizeCharts.calvary;
@@ -986,6 +1171,7 @@
                 .map(([sz, w, l]) => `<tr><td class="py-1 font-semibold">${sz}</td><td class="py-1">${w}</td><td class="py-1">${l}</td></tr>`)
                 .join('');
 
+            renderColorOptions();
             renderModalGallery();
             renderSizeButtons();
 
@@ -995,19 +1181,80 @@
             setBodyLock(true);
         }
 
+        function renderColorOptions() {
+            const wrapper = document.getElementById('modal-color-wrapper');
+            if (!selectedProduct || !selectedProduct.variants) {
+                wrapper.classList.add('hidden');
+                return;
+            }
+
+            wrapper.classList.remove('hidden');
+            const active = selectedProduct.variants[selectedVariantIndex];
+            document.getElementById('modal-color-name').textContent = active.name;
+
+            const container = document.getElementById('color-options');
+            container.innerHTML = selectedProduct.variants
+                .map(
+                    (v, idx) => `
+                <button
+                    type="button"
+                    onclick="pickColor(${idx})"
+                    aria-label="Elegir color ${v.name}"
+                    class="flex items-center gap-2 px-3 py-1.5 border text-xs uppercase tracking-[0.1em] transition ${idx === selectedVariantIndex
+                            ? 'border-brand-black bg-brand-black text-white font-semibold'
+                            : 'border-black/20 text-brand-black hover:border-brand-brown'
+                        }"
+                >
+                    <span class="w-3.5 h-3.5 rounded-full border border-white/60 inline-block" style="background-color: ${v.hex};"></span>
+                    <span>${v.name}</span>
+                </button>
+            `
+                )
+                .join('');
+        }
+
+        function pickColor(variantIdx) {
+            if (!selectedProduct || !selectedProduct.variants) return;
+            selectedVariantIndex = variantIdx;
+            cardVariantState[selectedProduct.id] = variantIdx;
+            currentModalImg = 0;
+
+            const active = getActiveVariant(selectedProduct, variantIdx);
+            document.getElementById('modal-fit').textContent = active.fit || selectedProduct.fit;
+
+            renderColorOptions();
+            renderModalGallery();
+
+            const card = document.getElementById(`card-${selectedProduct.id}`);
+            if (card) {
+                card.querySelector('.mockup-layer').src = active.mockup;
+                card.querySelector('.model-layer').src = active.model;
+                card.querySelector('.card-fit-label').textContent = active.fit || selectedProduct.fit;
+                card.querySelectorAll('.card-swatch').forEach((btn, idx) => {
+                    btn.classList.toggle('ring-2', idx === variantIdx);
+                    btn.classList.toggle('ring-offset-1', idx === variantIdx);
+                    btn.classList.toggle('ring-brand-black', idx === variantIdx);
+                });
+            }
+        }
+
         function toggleSizeGuide() {
             document.getElementById('size-guide-box').classList.toggle('hidden');
         }
 
         function renderModalGallery() {
             if (!selectedProduct) return;
-            const item = selectedProduct.gallery[currentModalImg];
+            const active = getActiveVariant(selectedProduct, selectedVariantIndex);
+            const gallery = active.gallery || [];
+            const item = gallery[currentModalImg] || gallery[0];
+            if (!item) return;
+
             document.getElementById('modal-img').src = item.src;
             document.getElementById('modal-img').alt = `${selectedProduct.name} - ${item.label}`;
             document.getElementById('modal-img-label').textContent = item.label;
 
             const thumbs = document.getElementById('modal-thumbs');
-            thumbs.innerHTML = selectedProduct.gallery
+            thumbs.innerHTML = gallery
                 .map(
                     (img, idx) => `
           <button
@@ -1029,13 +1276,15 @@
 
         function nextModalImg() {
             if (!selectedProduct) return;
-            currentModalImg = (currentModalImg + 1) % selectedProduct.gallery.length;
+            const gallery = getActiveVariant(selectedProduct, selectedVariantIndex).gallery;
+            currentModalImg = (currentModalImg + 1) % gallery.length;
             renderModalGallery();
         }
 
         function prevModalImg() {
             if (!selectedProduct) return;
-            currentModalImg = (currentModalImg - 1 + selectedProduct.gallery.length) % selectedProduct.gallery.length;
+            const gallery = getActiveVariant(selectedProduct, selectedVariantIndex).gallery;
+            currentModalImg = (currentModalImg - 1 + gallery.length) % gallery.length;
             renderModalGallery();
         }
 
@@ -1084,10 +1333,15 @@
             renderSizeButtons();
         }
 
-        // ---------- 7. CARRITO PROFESIONAL + ENVÍO + CUPONES + CHECKOUT ----------
+        // ---------- 7. CARRITO Y CHECKOUT ----------
         function addSelectedToCart() {
             if (!selectedProduct) return;
-            const existing = cart.find((i) => i.id === selectedProduct.id && i.size === selectedSize);
+            const active = getActiveVariant(selectedProduct, selectedVariantIndex);
+            const colorName = selectedProduct.variants ? active.name : null;
+
+            const existing = cart.find(
+                (i) => i.id === selectedProduct.id && i.size === selectedSize && (i.color || null) === colorName
+            );
             if (existing) {
                 existing.qty += 1;
             } else {
@@ -1095,7 +1349,8 @@
                     id: selectedProduct.id,
                     name: selectedProduct.name,
                     price: selectedProduct.price,
-                    image: selectedProduct.mockup,
+                    image: active.mockup,
+                    color: colorName,
                     size: selectedSize,
                     qty: 1,
                 });
@@ -1211,7 +1466,9 @@
               <div class="flex justify-between items-start gap-2">
                 <div class="min-w-0">
                   <h4 class="text-xs uppercase tracking-[0.04em] font-medium text-brand-black truncate">${item.name}</h4>
-                  <p class="text-[11px] uppercase text-neutral-500 mt-0.5">Talle: ${item.size}</p>
+                  <p class="text-[11px] uppercase text-neutral-500 mt-0.5">
+                    ${item.color ? `Color: ${item.color} · ` : ''}Talle: ${item.size}
+                  </p>
                 </div>
                 <span class="text-xs font-bold text-brand-black whitespace-nowrap">${formatARS(item.price * item.qty)}</span>
               </div>
@@ -1294,7 +1551,12 @@
             const method = document.querySelector('input[name="pay_method"]:checked').value;
 
             if (method === 'whatsapp') {
-                const itemsText = cart.map((i) => `• ${i.name} (Talle ${i.size}) x${i.qty} — ${formatARS(i.price * i.qty)}`).join('\n');
+                const itemsText = cart
+                    .map((i) => {
+                        const detalle = i.color ? `${i.color} · Talle ${i.size}` : `Talle ${i.size}`;
+                        return `• ${i.name} (${detalle}) x${i.qty} — ${formatARS(i.price * i.qty)}`;
+                    })
+                    .join('\n');
                 const msg = [
                     `Hola CCS! Quiero confirmar mi pedido:`,
                     ``,
