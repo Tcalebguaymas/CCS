@@ -84,9 +84,42 @@
 
 <body class="font-sans antialiased selection:bg-brand-brown selection:text-white">
 
-    <!-- ==================== NAVBAR ==================== -->
+    <!-- ==================== NAVBAR + BARRA DE CÓDIGO ==================== -->
     <header id="navbar"
         class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-white/95 text-brand-black border-b border-black/10 backdrop-blur-md md:bg-transparent md:text-white md:border-transparent md:backdrop-blur-none">
+
+        <!-- Barra de lanzamiento con ingreso directo del código -->
+        <div id="promo-banner"
+            class="hidden bg-brand-black text-white text-[10px] sm:text-[11px] tracking-[0.12em] uppercase px-3 py-2 border-b border-white/10">
+            <!-- Estado sin código activo -->
+            <div id="promo-form-wrap" class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+                <span>Lanzamiento · <strong>20% OFF</strong> en toda la tienda:</span>
+                <form onsubmit="handleBannerCoupon(event)" class="inline-flex items-center gap-1.5">
+                    <input id="promo-banner-input" type="text" placeholder="Ingresá tu código"
+                        aria-label="Código de descuento"
+                        class="w-32 sm:w-36 px-2.5 py-1 bg-white/10 border border-white/25 text-white placeholder:text-neutral-400 text-[10px] sm:text-[11px] uppercase tracking-[0.1em] focus:outline-none focus:border-brand-sand" />
+                    <button type="submit"
+                        class="px-2.5 py-1 bg-white text-brand-black hover:bg-brand-sand text-[10px] uppercase tracking-[0.14em] font-semibold transition">
+                        Aplicar
+                    </button>
+                </form>
+                <span id="promo-banner-error"
+                    class="hidden text-red-400 text-[10px] normal-case tracking-normal"></span>
+            </div>
+
+            <!-- Estado con código activo -->
+            <div id="promo-active-wrap"
+                class="hidden max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2.5">
+                <span class="text-emerald-400 font-semibold">✓ Código <span id="promo-active-code">AMIGOS</span>
+                    activo</span>
+                <span>· <strong>20% OFF</strong> aplicado en todos los precios</span>
+                <button type="button" onclick="removeCoupon()"
+                    class="underline underline-offset-2 text-neutral-300 hover:text-white text-[10px] uppercase tracking-[0.12em]">
+                    Quitar
+                </button>
+            </div>
+        </div>
+
         <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 md:h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <button onclick="toggleMobileMenu(true)" aria-label="Abrir menú"
@@ -373,7 +406,7 @@
                     <p id="modal-price" class="mt-3 sm:mt-4 text-lg font-semibold text-brand-black"></p>
                     <p id="modal-desc" class="mt-3 text-xs text-neutral-600 leading-relaxed"></p>
 
-                    <!-- Selector de color (solo en productos con variantes) -->
+                    <!-- Selector de color -->
                     <div id="modal-color-wrapper" class="hidden mt-5">
                         <span class="block text-[11px] uppercase tracking-[0.2em] text-neutral-500 mb-2">
                             Color: <strong id="modal-color-name" class="text-brand-black"></strong>
@@ -510,13 +543,20 @@
                 </div>
 
                 <div>
-                    <button type="button" onclick="toggleCouponBox()"
-                        class="text-[11px] uppercase tracking-[0.06em] underline underline-offset-4 text-neutral-800 hover:text-brand-brown transition">
-                        ¿Tenés un código?
-                    </button>
+                    <div class="flex items-center justify-between">
+                        <button type="button" onclick="toggleCouponBox()"
+                            class="text-[11px] uppercase tracking-[0.06em] underline underline-offset-4 text-neutral-800 hover:text-brand-brown transition">
+                            ¿Tenés un código?
+                        </button>
+                        <button id="cart-remove-coupon" type="button" onclick="removeCoupon()"
+                            class="hidden text-[10px] uppercase tracking-[0.1em] text-red-600 hover:underline">
+                            Quitar código
+                        </button>
+                    </div>
 
                     <div id="coupon-box" class="hidden mt-2 flex gap-2">
-                        <input id="coupon-input" type="text" placeholder="Ej: CCS10"
+                        <input id="coupon-input" type="text" placeholder="Ingresá tu código"
+                            onkeydown="if(event.key==='Enter'){event.preventDefault(); applyCoupon();}"
                             class="flex-1 border border-neutral-300 px-3 py-1.5 text-xs uppercase focus:outline-none focus:border-brand-black" />
                         <button type="button" onclick="applyCoupon()"
                             class="px-4 py-1.5 bg-brand-black text-white text-[11px] uppercase tracking-[0.12em] font-medium hover:bg-brand-brown transition">
@@ -644,9 +684,11 @@
         // ---------- CONFIGURACIÓN ----------
         const FREE_SHIPPING_THRESHOLD = 80000;
         const WHATSAPP_NUMBER = '5491100000000'; // Tu número real (sin + ni espacios)
+
+        // Promo lanzamiento: dura 2 semanas (19/12/2026 al 02/01/2027)
+        const PROMO_EXPIRES_AT = '2027-01-02T23:59:59-03:00';
         const COUPONS = {
-            CCS10: 0.10,
-            CCS15: 0.15,
+            AMIGOS: { rate: 0.20, expiresAt: PROMO_EXPIRES_AT },
         };
 
         // Guía de talles por colección
@@ -891,6 +933,36 @@
         const cardVariantState = {};
         let cart = loadCart();
 
+        function isPromoActive(expiresAt) {
+            return !expiresAt || new Date() <= new Date(expiresAt);
+        }
+
+        function getActiveCoupon() {
+            if (appliedCoupon && !isPromoActive(appliedCoupon.expiresAt)) {
+                appliedCoupon = null;
+                try { localStorage.removeItem('ccs_coupon'); } catch { }
+            }
+            return appliedCoupon;
+        }
+
+        function getFinalPrice(basePrice) {
+            const active = getActiveCoupon();
+            return active ? Math.round(basePrice * (1 - active.rate)) : basePrice;
+        }
+
+        function loadSavedCoupon() {
+            try {
+                const saved = localStorage.getItem('ccs_coupon');
+                if (!saved) return;
+                const coupon = COUPONS[saved];
+                if (coupon && isPromoActive(coupon.expiresAt)) {
+                    appliedCoupon = { code: saved, rate: coupon.rate, expiresAt: coupon.expiresAt };
+                } else {
+                    localStorage.removeItem('ccs_coupon');
+                }
+            } catch { }
+        }
+
         function getActiveVariant(product, variantIdx = 0) {
             if (product.variants && product.variants.length > 0) {
                 return product.variants[variantIdx] || product.variants[0];
@@ -1001,9 +1073,40 @@
             }
         });
 
-        // ---------- 4. NAVBAR ADAPTATIVA ----------
+        // ---------- 4. NAVBAR Y BARRA DE LANZAMIENTO ----------
         const navbar = document.getElementById('navbar');
         const navbarLogo = document.getElementById('navbar-logo');
+
+        function syncHeaderOffset() {
+            const headerHeight = navbar.offsetHeight;
+            const catalogoEl = document.getElementById('catalogo');
+            if (catalogoEl) catalogoEl.style.top = `${headerHeight}px`;
+            heroEl.style.marginTop = window.innerWidth < 768 ? `${headerHeight}px` : '0px';
+        }
+
+        function renderPromoBanner() {
+            const banner = document.getElementById('promo-banner');
+            const formWrap = document.getElementById('promo-form-wrap');
+            const activeWrap = document.getElementById('promo-active-wrap');
+            const active = getActiveCoupon();
+
+            if (!isPromoActive(PROMO_EXPIRES_AT)) {
+                banner.classList.add('hidden');
+                syncHeaderOffset();
+                return;
+            }
+
+            banner.classList.remove('hidden');
+            if (active) {
+                formWrap.classList.add('hidden');
+                activeWrap.classList.remove('hidden');
+                document.getElementById('promo-active-code').textContent = active.code;
+            } else {
+                formWrap.classList.remove('hidden');
+                activeWrap.classList.add('hidden');
+            }
+            syncHeaderOffset();
+        }
 
         function updateNavbar() {
             if (window.scrollY > 60) {
@@ -1015,8 +1118,69 @@
             }
         }
         window.addEventListener('scroll', updateNavbar, { passive: true });
+        window.addEventListener('resize', syncHeaderOffset);
 
-        // ---------- 5. GRILLA Y VARIANTES DE COLOR ----------
+        // ---------- 5. SISTEMA CENTRAL DE CUPONES (ACTUALIZA TODA LA TIENDA) ----------
+        function activateCoupon(rawCode) {
+            const code = rawCode.trim().toUpperCase();
+            if (!code) return { ok: false, message: '' };
+
+            const coupon = COUPONS[code];
+            if (!coupon) {
+                return { ok: false, message: 'Código inválido.' };
+            }
+            if (!isPromoActive(coupon.expiresAt)) {
+                return { ok: false, message: `El código ${code} ya venció.` };
+            }
+
+            appliedCoupon = { code, rate: coupon.rate, expiresAt: coupon.expiresAt };
+            try { localStorage.setItem('ccs_coupon', code); } catch { }
+
+            syncAllPrices();
+            return { ok: true, message: `Cupón ${code} aplicado (${Math.round(coupon.rate * 100)}% OFF).` };
+        }
+
+        function removeCoupon() {
+            appliedCoupon = null;
+            try { localStorage.removeItem('ccs_coupon'); } catch { }
+
+            const bannerInput = document.getElementById('promo-banner-input');
+            const cartInput = document.getElementById('coupon-input');
+            const feedback = document.getElementById('coupon-feedback');
+            if (bannerInput) bannerInput.value = '';
+            if (cartInput) cartInput.value = '';
+            if (feedback) feedback.classList.add('hidden');
+
+            syncAllPrices();
+        }
+
+        function syncAllPrices() {
+            renderPromoBanner();
+            renderProducts(currentFilter);
+            renderModalPrice();
+            updateCartUI();
+        }
+
+        function handleBannerCoupon(event) {
+            event.preventDefault();
+            const input = document.getElementById('promo-banner-input');
+            const errorEl = document.getElementById('promo-banner-error');
+            const result = activateCoupon(input.value);
+
+            if (result.ok) {
+                errorEl.classList.add('hidden');
+            } else if (result.message) {
+                errorEl.textContent = result.message;
+                errorEl.classList.remove('hidden');
+                syncHeaderOffset();
+                setTimeout(() => {
+                    errorEl.classList.add('hidden');
+                    syncHeaderOffset();
+                }, 2500);
+            }
+        }
+
+        // ---------- 6. GRILLA Y VARIANTES DE COLOR ----------
         function toggleCardPreview(event, cardId) {
             event.stopPropagation();
             const product = products.find((p) => p.id === cardId);
@@ -1051,6 +1215,7 @@
         function renderProducts(filter = 'all') {
             currentFilter = filter;
             const filtered = filter === 'all' ? products : products.filter((p) => p.category === filter);
+            const activeCoupon = getActiveCoupon();
 
             document.getElementById('collection-subtitle').textContent = collectionMeta[filter];
             document.getElementById('product-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
@@ -1068,6 +1233,18 @@
                     const vIdx = cardVariantState[p.id] || 0;
                     const active = getActiveVariant(p, vIdx);
                     const toggleText = p.toggleLabel || 'Ver puesta';
+                    const finalPrice = getFinalPrice(p.price);
+
+                    const discountBadge = activeCoupon
+                        ? `<span class="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 bg-emerald-700 text-white text-[9px] sm:text-[10px] uppercase tracking-[0.14em] font-semibold">-${Math.round(activeCoupon.rate * 100)}%</span>`
+                        : '';
+
+                    const priceHtml = activeCoupon
+                        ? `<div class="flex sm:flex-col items-baseline sm:items-end gap-1.5 sm:gap-0 whitespace-nowrap mt-0.5 sm:mt-0">
+                                <span class="text-[11px] line-through text-neutral-400">${formatARS(p.price)}</span>
+                                <span class="text-xs sm:text-[13px] font-bold text-emerald-700">${formatARS(finalPrice)}</span>
+                           </div>`
+                        : `<span class="text-xs sm:text-[13px] font-semibold text-brand-black whitespace-nowrap mt-0.5 sm:mt-0">${formatARS(p.price)}</span>`;
 
                     const swatchesHtml = p.variants
                         ? `
@@ -1108,6 +1285,7 @@
               <span class="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 bg-white/90 text-[9px] sm:text-[10px] uppercase tracking-[0.18em] font-semibold text-brand-black">
                 ${p.categoryLabel}
               </span>
+              ${discountBadge}
               <button
                 id="toggle-btn-${p.id}"
                 type="button"
@@ -1130,7 +1308,7 @@
                 <p class="card-fit-label text-[11px] text-neutral-500 mt-0.5 truncate">${active.fit || p.fit}</p>
                 ${swatchesHtml}
               </div>
-              <span class="text-xs sm:text-[13px] font-semibold text-brand-black whitespace-nowrap mt-0.5 sm:mt-0">${formatARS(p.price)}</span>
+              ${priceHtml}
             </div>
           </article>
         `;
@@ -1147,7 +1325,24 @@
             document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // ---------- 6. MODAL DE PRODUCTO ----------
+        // ---------- 7. MODAL DE PRODUCTO ----------
+        function renderModalPrice() {
+            if (!selectedProduct) return;
+            const priceEl = document.getElementById('modal-price');
+            const activeCoupon = getActiveCoupon();
+
+            if (activeCoupon) {
+                const discounted = getFinalPrice(selectedProduct.price);
+                priceEl.innerHTML = `
+                    <span class="line-through text-neutral-400 text-sm font-normal mr-2">${formatARS(selectedProduct.price)}</span>
+                    <span class="text-emerald-700 font-bold">${formatARS(discounted)}</span>
+                    <span class="ml-2 px-1.5 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] uppercase tracking-[0.12em] font-semibold align-middle">-${Math.round(activeCoupon.rate * 100)}% ${activeCoupon.code}</span>
+                `;
+            } else {
+                priceEl.textContent = formatARS(selectedProduct.price);
+            }
+        }
+
         function openModal(id) {
             selectedProduct = products.find((p) => p.id === id);
             if (!selectedProduct) return;
@@ -1160,8 +1355,8 @@
             document.getElementById('modal-category').textContent = selectedProduct.categoryLabel;
             document.getElementById('modal-title').textContent = selectedProduct.name;
             document.getElementById('modal-fit').textContent = active.fit || selectedProduct.fit;
-            document.getElementById('modal-price').textContent = formatARS(selectedProduct.price);
             document.getElementById('modal-desc').textContent = selectedProduct.description;
+            renderModalPrice();
 
             const guideBox = document.getElementById('size-guide-box');
             guideBox.classList.add('hidden');
@@ -1333,7 +1528,7 @@
             renderSizeButtons();
         }
 
-        // ---------- 7. CARRITO Y CHECKOUT ----------
+        // ---------- 8. CARRITO Y CHECKOUT ----------
         function addSelectedToCart() {
             if (!selectedProduct) return;
             const active = getActiveVariant(selectedProduct, selectedVariantIndex);
@@ -1381,26 +1576,22 @@
         function applyCoupon() {
             const input = document.getElementById('coupon-input');
             const feedback = document.getElementById('coupon-feedback');
-            const code = input.value.trim().toUpperCase();
+            const result = activateCoupon(input.value);
 
-            if (!code) return;
+            if (!result.message) return;
 
-            if (COUPONS[code]) {
-                appliedCoupon = { code, rate: COUPONS[code] };
-                feedback.textContent = `Cupón ${code} aplicado (${Math.round(COUPONS[code] * 100)}% OFF).`;
-                feedback.className = 'mt-1 text-[11px] text-emerald-700 font-medium';
-            } else {
-                appliedCoupon = null;
-                feedback.textContent = 'Código inválido. Probá con CCS10.';
-                feedback.className = 'mt-1 text-[11px] text-red-600';
-            }
+            feedback.textContent = result.message;
+            feedback.className = result.ok
+                ? 'mt-1 text-[11px] text-emerald-700 font-medium'
+                : 'mt-1 text-[11px] text-red-600';
             feedback.classList.remove('hidden');
-            updateCartUI();
         }
 
         function getCartTotals() {
             const subtotal = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
-            const discount = appliedCoupon ? Math.round(subtotal * appliedCoupon.rate) : 0;
+            const activeCoupon = getActiveCoupon();
+
+            const discount = activeCoupon ? Math.round(subtotal * activeCoupon.rate) : 0;
             const afterDiscount = Math.max(0, subtotal - discount);
 
             const provSelect = document.getElementById('shipping-province');
@@ -1417,9 +1608,13 @@
         function updateCartUI() {
             const count = cart.reduce((acc, i) => acc + i.qty, 0);
             const totals = getCartTotals();
+            const activeCoupon = getActiveCoupon();
 
             document.getElementById('cart-count').textContent = count;
             document.getElementById('cart-total').textContent = formatARS(totals.total);
+
+            const removeBtn = document.getElementById('cart-remove-coupon');
+            if (removeBtn) removeBtn.classList.toggle('hidden', !activeCoupon);
 
             const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - totals.afterDiscount);
             const pct = Math.min(100, (totals.afterDiscount / FREE_SHIPPING_THRESHOLD) * 100);
@@ -1436,7 +1631,7 @@
             if (cart.length > 0 && (totals.discount > 0 || totals.province)) {
                 let rows = `<div class="flex justify-between"><span>Subtotal</span><span>${formatARS(totals.subtotal)}</span></div>`;
                 if (totals.discount > 0) {
-                    rows += `<div class="flex justify-between text-emerald-700"><span>Descuento (${appliedCoupon.code})</span><span>−${formatARS(totals.discount)}</span></div>`;
+                    rows += `<div class="flex justify-between text-emerald-700"><span>Descuento (${activeCoupon.code})</span><span>−${formatARS(totals.discount)}</span></div>`;
                 }
                 if (totals.province) {
                     rows += `<div class="flex justify-between"><span>Envío (${totals.province})</span><span>${totals.shippingCost === 0 ? 'GRATIS' : formatARS(totals.shippingCost)}</span></div>`;
@@ -1458,8 +1653,17 @@
             }
 
             container.innerHTML = cart
-                .map(
-                    (item, idx) => `
+                .map((item, idx) => {
+                    const lineBase = item.price * item.qty;
+                    const lineFinal = getFinalPrice(item.price) * item.qty;
+                    const linePriceHtml = activeCoupon
+                        ? `<div class="text-right whitespace-nowrap">
+                               <span class="block text-[10px] line-through text-neutral-400">${formatARS(lineBase)}</span>
+                               <span class="text-xs font-bold text-emerald-700">${formatARS(lineFinal)}</span>
+                           </div>`
+                        : `<span class="text-xs font-bold text-brand-black whitespace-nowrap">${formatARS(lineBase)}</span>`;
+
+                    return `
           <div class="flex gap-4">
             <img src="${item.image}" alt="${item.name}" class="w-20 h-24 object-cover bg-black flex-shrink-0" />
             <div class="flex-1 min-w-0 flex flex-col justify-between py-0.5">
@@ -1470,7 +1674,7 @@
                     ${item.color ? `Color: ${item.color} · ` : ''}Talle: ${item.size}
                   </p>
                 </div>
-                <span class="text-xs font-bold text-brand-black whitespace-nowrap">${formatARS(item.price * item.qty)}</span>
+                ${linePriceHtml}
               </div>
 
               <div class="flex items-center gap-3 mt-3">
@@ -1487,8 +1691,8 @@
               </div>
             </div>
           </div>
-        `
-                )
+        `;
+                })
                 .join('');
         }
 
@@ -1541,6 +1745,7 @@
             errorBox.classList.add('hidden');
 
             const totals = getCartTotals();
+            const activeCoupon = getActiveCoupon();
             const cliente = {
                 nombre: document.getElementById('chk-name').value.trim(),
                 email: document.getElementById('chk-email').value.trim(),
@@ -1561,7 +1766,7 @@
                     `Hola CCS! Quiero confirmar mi pedido:`,
                     ``,
                     itemsText,
-                    totals.discount > 0 ? `Descuento (${appliedCoupon.code}): -${formatARS(totals.discount)}` : null,
+                    totals.discount > 0 ? `Descuento (${activeCoupon.code}): -${formatARS(totals.discount)}` : null,
                     `Envío (${cliente.provincia}): ${totals.shippingCost === 0 ? 'GRATIS' : formatARS(totals.shippingCost)}`,
                     `*Total: ${formatARS(totals.total)}*`,
                     ``,
@@ -1584,7 +1789,7 @@
                     body: JSON.stringify({
                         cliente,
                         items: cart,
-                        coupon: appliedCoupon?.code || null,
+                        coupon: activeCoupon?.code || null,
                         shipping_cost: totals.shippingCost,
                     }),
                 });
@@ -1613,6 +1818,8 @@
 
         // ---------- INICIALIZACIÓN ----------
         document.addEventListener('DOMContentLoaded', () => {
+            loadSavedCoupon();
+            renderPromoBanner();
             updateSlider();
             resetTimer();
             updateNavbar();
