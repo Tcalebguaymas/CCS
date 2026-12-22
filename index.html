@@ -69,7 +69,6 @@
             animation: progressFill 4s linear forwards;
         }
 
-        /* Animación cinta roja streetwear */
         @keyframes marqueeScroll {
             0% {
                 transform: translateX(0);
@@ -119,7 +118,6 @@
         <!-- Barra superior roja de oferta -->
         <div id="promo-banner"
             class="hidden bg-brand-red text-white px-3 py-2 border-b border-black/20 transition-colors duration-300">
-            <!-- Estado sin código activo -->
             <div id="promo-form-wrap"
                 class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-3">
                 <span class="font-street text-[11px] sm:text-xs uppercase tracking-[0.08em] leading-none">
@@ -138,7 +136,6 @@
                     class="hidden bg-black/80 text-white px-2 py-0.5 text-[10px] tracking-normal"></span>
             </div>
 
-            <!-- Estado con código activo -->
             <div id="promo-active-wrap"
                 class="hidden max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2.5 text-[10px] sm:text-[11px] uppercase tracking-[0.12em]">
                 <span class="text-emerald-400 font-street">✓ CÓDIGO <span id="promo-active-code">AMIGOS</span>
@@ -313,7 +310,6 @@
         title="Tocá para ingresar tu código de descuento"
         class="hidden w-full bg-brand-red text-white overflow-hidden border-y-2 border-brand-black py-2.5 sm:py-3 cursor-pointer select-none">
         <div class="marquee-track font-street text-sm sm:text-lg tracking-[0.06em] uppercase">
-            <!-- Bloque 1 -->
             <div class="flex items-center shrink-0">
                 <span class="mx-4 text-white">20% OFF</span>
                 <span class="mx-1 text-brand-black">✦</span>
@@ -331,7 +327,6 @@
                     TIEMPO LIMITADO</span>
                 <span class="mx-1 text-brand-black">✦</span>
             </div>
-            <!-- Bloque 2 (duplicado para loop infinito sin cortes) -->
             <div class="flex items-center shrink-0" aria-hidden="true">
                 <span class="mx-4 text-white">20% OFF</span>
                 <span class="mx-1 text-brand-black">✦</span>
@@ -446,7 +441,7 @@
                             Ccsindumentaria@gmail.com
                         </a>
                     </li>
-                    <li>Envíos a todo el país</li>
+                    <li>Envíos a todo el país (a consultar)</li>
                 </ul>
             </div>
         </div>
@@ -566,24 +561,15 @@
                 </button>
             </div>
 
-            <!-- Barra envío gratis -->
-            <div class="px-5 pb-3">
-                <p id="shipping-goal-text"
-                    class="text-[11px] text-center uppercase tracking-[0.04em] text-neutral-800 mb-2">
-                    ESTÁS A <strong>$80.000</strong> DE TENER <strong>ENVÍO GRATIS</strong>
-                </p>
-                <div class="flex items-center gap-2.5">
-                    <div class="flex-1 h-1.5 bg-emerald-100 rounded-full overflow-hidden">
-                        <div id="shipping-progress-bar"
-                            class="h-full bg-emerald-700 transition-all duration-500 rounded-full" style="width: 0%;">
-                        </div>
-                    </div>
-                    <svg class="w-5 h-5 text-neutral-800 flex-shrink-0" fill="none" stroke="currentColor"
-                        stroke-width="1.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
-                    </svg>
-                </div>
+            <!-- Aviso de envíos a consultar -->
+            <div
+                class="px-5 pb-3 flex items-center justify-center gap-2 text-[11px] uppercase tracking-[0.05em] text-neutral-700">
+                <svg class="w-4 h-4 text-brand-black flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+                </svg>
+                <span>Envíos a todo el país · <strong>Costo a consultar</strong></span>
             </div>
 
             <!-- Beneficios -->
@@ -603,7 +589,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
                     </svg>
-                    <span class="leading-tight">Envío Express</span>
+                    <span class="leading-tight">Envío a coordinar</span>
                 </div>
                 <div class="flex items-center justify-center gap-1.5">
                     <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.4"
@@ -620,21 +606,16 @@
 
             <!-- Pie del carrito -->
             <div class="px-5 pt-3.5 pb-5 border-t border-neutral-200 bg-white space-y-3">
-                <div class="flex items-center gap-3">
-                    <label for="shipping-province"
-                        class="text-[11px] uppercase tracking-[0.06em] font-medium text-neutral-700 whitespace-nowrap">
-                        Envío a
-                    </label>
-                    <select id="shipping-province" onchange="updateCartUI()"
-                        class="flex-1 border border-neutral-400 px-3 py-2 text-xs text-brand-black bg-white focus:outline-none focus:border-brand-black">
-                        <option value="" data-cost="0">Elegí tu provincia</option>
-                        <option value="CABA" data-cost="4500">CABA ($4.500)</option>
-                        <option value="GBA - Buenos Aires" data-cost="5500">GBA / Prov. Buenos Aires ($5.500)</option>
-                        <option value="Córdoba / Santa Fe" data-cost="7500">Córdoba / Santa Fe ($7.500)</option>
-                        <option value="Interior del país" data-cost="8900">Resto del país ($8.900)</option>
-                        <option value="Retiro en punto de entrega" data-cost="0">Retiro en punto de entrega (Gratis)
-                        </option>
-                    </select>
+                <!-- Info de envío a consultar -->
+                <div
+                    class="flex items-center justify-between text-[11px] bg-brand-cream/70 border border-black/10 px-3 py-2">
+                    <span class="uppercase tracking-[0.06em] text-neutral-700">Envío: <strong>A
+                            consultar</strong></span>
+                    <a href="https://wa.me/5491136786805?text=Hola%20CCS!%20Quería%20consultar%20el%20costo%20de%20envío%20a%20mi%20zona."
+                        target="_blank" rel="noopener noreferrer"
+                        class="uppercase tracking-[0.08em] font-semibold underline underline-offset-2 text-brand-brown hover:text-brand-black transition">
+                        Consultar envío
+                    </a>
                 </div>
 
                 <div>
@@ -689,7 +670,7 @@
             </div>
         </div>
 
-        <!-- PASO 2: DATOS DE ENVÍO Y ENVÍO A WHATSAPP -->
+        <!-- PASO 2: DATOS Y ENVÍO A WHATSAPP -->
         <div id="cart-step-2" class="hidden flex-col h-full">
             <div class="px-5 py-4 border-b border-neutral-200 flex items-center justify-between">
                 <button onclick="backToCartStep()"
@@ -703,9 +684,12 @@
 
             <form id="checkout-form" onsubmit="submitOrder(event)"
                 class="flex-1 overflow-y-auto overscroll-contain px-5 py-4 space-y-3.5">
-                <div class="p-3 bg-brand-cream/70 border border-black/5 flex items-center justify-between text-xs">
-                    <span class="uppercase tracking-[0.1em] text-neutral-600">Total a pagar</span>
-                    <span id="checkout-summary-total" class="font-bold text-sm text-brand-black">$0</span>
+                <div class="p-3 bg-brand-cream/70 border border-black/5 space-y-1 text-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="uppercase tracking-[0.1em] text-neutral-600">Total prendas</span>
+                        <span id="checkout-summary-total" class="font-bold text-sm text-brand-black">$0</span>
+                    </div>
+                    <p class="text-[11px] text-neutral-500">Envío: a consultar y coordinar por WhatsApp.</p>
                 </div>
 
                 <div>
@@ -731,17 +715,17 @@
                 </div>
 
                 <div>
-                    <label class="block text-[10px] uppercase tracking-[0.14em] text-neutral-600 mb-1">Dirección
-                        completa y Código Postal *</label>
-                    <input id="chk-address" type="text" required placeholder="Calle, altura, piso/depto, localidad, CP"
+                    <label class="block text-[10px] uppercase tracking-[0.14em] text-neutral-600 mb-1">Localidad,
+                        dirección y Código Postal (para cotizar envío) *</label>
+                    <input id="chk-address" type="text" required placeholder="Calle, altura, localidad, provincia, CP"
                         class="w-full border border-neutral-300 px-3 py-2 text-xs focus:outline-none focus:border-brand-black" />
                 </div>
 
                 <div class="p-3 bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 space-y-1">
-                    <span class="font-semibold block">Pedido directo por WhatsApp</span>
+                    <span class="font-semibold block">Pedido y consulta de envío por WhatsApp</span>
                     <p class="text-[11px] text-emerald-800 leading-relaxed">
-                        Al confirmar se abre nuestro WhatsApp con tus prendas, talles y total ya armados para coordinar
-                        transferencia o link de pago.
+                        Al confirmar se abre nuestro WhatsApp con tus prendas, talles y dirección para cotizarte el
+                        envío y coordinar el pago.
                     </p>
                 </div>
 
@@ -760,7 +744,6 @@
     <!-- ==================== JAVASCRIPT ==================== -->
     <script>
         // ---------- CONFIGURACIÓN ----------
-        const FREE_SHIPPING_THRESHOLD = 80000;
         const WHATSAPP_NUMBER = '5491136786805';
 
         // Promo lanzamiento: dura 2 semanas (hasta el 04/01/2027)
@@ -1686,19 +1669,9 @@
         function getCartTotals() {
             const subtotal = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
             const activeCoupon = getActiveCoupon();
-
             const discount = activeCoupon ? Math.round(subtotal * activeCoupon.rate) : 0;
-            const afterDiscount = Math.max(0, subtotal - discount);
-
-            const provSelect = document.getElementById('shipping-province');
-            const selectedOpt = provSelect.options[provSelect.selectedIndex];
-            const province = provSelect.value;
-            const baseShipping = Number(selectedOpt?.dataset.cost || 0);
-            const isFreeShipping = afterDiscount >= FREE_SHIPPING_THRESHOLD;
-            const shippingCost = cart.length === 0 || !province ? 0 : isFreeShipping ? 0 : baseShipping;
-
-            const total = afterDiscount + shippingCost;
-            return { subtotal, discount, afterDiscount, province, shippingCost, isFreeShipping, total };
+            const total = Math.max(0, subtotal - discount);
+            return { subtotal, discount, total };
         }
 
         function updateCartUI() {
@@ -1712,27 +1685,12 @@
             const removeBtn = document.getElementById('cart-remove-coupon');
             if (removeBtn) removeBtn.classList.toggle('hidden', !activeCoupon);
 
-            const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - totals.afterDiscount);
-            const pct = Math.min(100, (totals.afterDiscount / FREE_SHIPPING_THRESHOLD) * 100);
-            document.getElementById('shipping-progress-bar').style.width = `${pct}%`;
-
-            const goalText = document.getElementById('shipping-goal-text');
-            if (remaining === 0 && totals.afterDiscount > 0) {
-                goalText.innerHTML = '¡GENIAL! YA TENÉS <strong class="text-emerald-700">ENVÍO GRATIS</strong>';
-            } else {
-                goalText.innerHTML = `ESTÁS A <strong>${formatARS(remaining)}</strong> DE TENER <strong>ENVÍO GRATIS</strong>`;
-            }
-
             const breakdownEl = document.getElementById('cart-breakdown');
-            if (cart.length > 0 && (totals.discount > 0 || totals.province)) {
-                let rows = `<div class="flex justify-between"><span>Subtotal</span><span>${formatARS(totals.subtotal)}</span></div>`;
-                if (totals.discount > 0) {
-                    rows += `<div class="flex justify-between text-emerald-700"><span>Descuento (${activeCoupon.code})</span><span>−${formatARS(totals.discount)}</span></div>`;
-                }
-                if (totals.province) {
-                    rows += `<div class="flex justify-between"><span>Envío (${totals.province})</span><span>${totals.shippingCost === 0 ? 'GRATIS' : formatARS(totals.shippingCost)}</span></div>`;
-                }
-                breakdownEl.innerHTML = rows;
+            if (cart.length > 0 && totals.discount > 0) {
+                breakdownEl.innerHTML = `
+                    <div class="flex justify-between"><span>Subtotal</span><span>${formatARS(totals.subtotal)}</span></div>
+                    <div class="flex justify-between text-emerald-700"><span>Descuento (${activeCoupon.code})</span><span>−${formatARS(totals.discount)}</span></div>
+                `;
                 breakdownEl.classList.remove('hidden');
             } else {
                 breakdownEl.classList.add('hidden');
@@ -1813,14 +1771,6 @@
                 return;
             }
             const totals = getCartTotals();
-            if (!totals.province) {
-                const sel = document.getElementById('shipping-province');
-                sel.focus();
-                sel.classList.add('border-red-500');
-                setTimeout(() => sel.classList.remove('border-red-500'), 1800);
-                return;
-            }
-
             document.getElementById('checkout-summary-total').textContent = formatARS(totals.total);
             document.getElementById('cart-step-1').classList.add('hidden');
             document.getElementById('cart-step-2').classList.remove('hidden');
@@ -1843,7 +1793,6 @@
                 nombre: document.getElementById('chk-name').value.trim(),
                 email: document.getElementById('chk-email').value.trim(),
                 telefono: document.getElementById('chk-phone').value.trim(),
-                provincia: totals.province,
                 direccion: document.getElementById('chk-address').value.trim(),
             };
 
@@ -1855,20 +1804,20 @@
                 .join('\n');
 
             const msg = [
-                `Hola CCS! Quiero hacer este pedido:`,
+                `Hola CCS! Quiero hacer este pedido y consultar el envío:`,
                 ``,
                 itemsText,
                 ``,
-                `Subtotal: ${formatARS(totals.subtotal)}`,
+                totals.discount > 0 ? `Subtotal: ${formatARS(totals.subtotal)}` : null,
                 totals.discount > 0 ? `Descuento (${activeCoupon.code} -${Math.round(activeCoupon.rate * 100)}%): -${formatARS(totals.discount)}` : null,
-                `Envío (${cliente.provincia}): ${totals.shippingCost === 0 ? 'GRATIS' : formatARS(totals.shippingCost)}`,
-                `*Total: ${formatARS(totals.total)}*`,
+                `*Total prendas: ${formatARS(totals.total)}*`,
+                `Envío: A consultar según dirección`,
                 ``,
-                `*Datos de entrega:*`,
+                `*Datos para entrega / cotizar envío:*`,
                 `Nombre: ${cliente.nombre}`,
                 `WhatsApp: ${cliente.telefono}`,
                 `Email: ${cliente.email}`,
-                `Dirección: ${cliente.direccion}`,
+                `Dirección / Localidad y CP: ${cliente.direccion}`,
             ].filter((line) => line !== null).join('\n');
 
             const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
