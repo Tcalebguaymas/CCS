@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap"
         rel="stylesheet" />
     <script>
         tailwind.config = {
@@ -35,11 +35,13 @@
                             brown: '#6B4F3B',
                             brownDark: '#4A3525',
                             sand: '#C8B6A6',
+                            red: '#D91414',
                         },
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
                         display: ['Syne', 'sans-serif'],
+                        street: ['"Archivo Black"', 'Syne', 'sans-serif'],
                     },
                 },
             },
@@ -67,6 +69,32 @@
             animation: progressFill 4s linear forwards;
         }
 
+        /* Animación cinta roja streetwear */
+        @keyframes marqueeScroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 20s linear infinite;
+        }
+
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        .text-stroke-white {
+            -webkit-text-stroke: 1.2px #FFFFFF;
+            color: transparent;
+        }
+
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -82,37 +110,40 @@
     </style>
 </head>
 
-<body class="font-sans antialiased selection:bg-brand-brown selection:text-white">
+<body class="font-sans antialiased selection:bg-brand-red selection:text-white">
 
-    <!-- ==================== NAVBAR + BARRA DE CÓDIGO ==================== -->
+    <!-- ==================== NAVBAR + BARRA ROJA DE CÓDIGO ==================== -->
     <header id="navbar"
         class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-white/95 text-brand-black border-b border-black/10 backdrop-blur-md md:bg-transparent md:text-white md:border-transparent md:backdrop-blur-none">
 
-        <!-- Barra de lanzamiento con ingreso directo del código -->
+        <!-- Barra superior roja de oferta -->
         <div id="promo-banner"
-            class="hidden bg-brand-black text-white text-[10px] sm:text-[11px] tracking-[0.12em] uppercase px-3 py-2 border-b border-white/10">
+            class="hidden bg-brand-red text-white px-3 py-2 border-b border-black/20 transition-colors duration-300">
             <!-- Estado sin código activo -->
-            <div id="promo-form-wrap" class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
-                <span>Lanzamiento · <strong>20% OFF</strong> en toda la tienda:</span>
+            <div id="promo-form-wrap"
+                class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                <span class="font-street text-[11px] sm:text-xs uppercase tracking-[0.08em] leading-none">
+                    20% OFF · ¡APROVECHÁ ESTA OFERTA!
+                </span>
                 <form onsubmit="handleBannerCoupon(event)" class="inline-flex items-center gap-1.5">
                     <input id="promo-banner-input" type="text" placeholder="Ingresá tu código"
                         aria-label="Código de descuento"
-                        class="w-32 sm:w-36 px-2.5 py-1 bg-white/10 border border-white/25 text-white placeholder:text-neutral-400 text-[10px] sm:text-[11px] uppercase tracking-[0.1em] focus:outline-none focus:border-brand-sand" />
+                        class="w-32 sm:w-36 px-2.5 py-1 bg-black/25 border border-white/50 text-white placeholder:text-white/75 text-[10px] sm:text-[11px] uppercase tracking-[0.1em] focus:outline-none focus:border-white focus:bg-black/40" />
                     <button type="submit"
-                        class="px-2.5 py-1 bg-white text-brand-black hover:bg-brand-sand text-[10px] uppercase tracking-[0.14em] font-semibold transition">
+                        class="px-2.5 py-1 bg-brand-black text-white hover:bg-white hover:text-brand-black font-street text-[10px] uppercase tracking-[0.12em] transition">
                         Aplicar
                     </button>
                 </form>
                 <span id="promo-banner-error"
-                    class="hidden text-red-400 text-[10px] normal-case tracking-normal"></span>
+                    class="hidden bg-black/80 text-white px-2 py-0.5 text-[10px] tracking-normal"></span>
             </div>
 
             <!-- Estado con código activo -->
             <div id="promo-active-wrap"
-                class="hidden max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2.5">
-                <span class="text-emerald-400 font-semibold">✓ Código <span id="promo-active-code">AMIGOS</span>
-                    activo</span>
-                <span>· <strong>20% OFF</strong> aplicado en todos los precios</span>
+                class="hidden max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2.5 text-[10px] sm:text-[11px] uppercase tracking-[0.12em]">
+                <span class="text-emerald-400 font-street">✓ CÓDIGO <span id="promo-active-code">AMIGOS</span>
+                    ACTIVO</span>
+                <span>· <strong>20% OFF</strong> APLICADO EN TODOS LOS PRECIOS</span>
                 <button type="button" onclick="removeCoupon()"
                     class="underline underline-offset-2 text-neutral-300 hover:text-white text-[10px] uppercase tracking-[0.12em]">
                     Quitar
@@ -185,9 +216,18 @@
             </nav>
         </div>
 
-        <div class="pt-5 border-t border-black/10 text-xs text-neutral-500 space-y-2">
+        <div class="pt-5 border-t border-black/10 text-xs text-neutral-500 space-y-2.5">
+            <a href="https://wa.me/5491136786805" target="_blank" rel="noopener noreferrer"
+                class="flex items-center gap-2 text-brand-black hover:text-brand-brown font-semibold transition">
+                <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="1.8"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
+                </svg>
+                <span>WhatsApp CCS</span>
+            </a>
             <a href="https://www.instagram.com/ccs.dress/" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 uppercase tracking-[0.18em] text-brand-brown hover:text-brand-black font-semibold transition">
+                class="flex items-center gap-2 uppercase tracking-[0.18em] text-brand-brown hover:text-brand-black font-semibold transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                     <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
                     <circle cx="12" cy="12" r="4.2" />
@@ -268,6 +308,50 @@
         </div>
     </section>
 
+    <!-- ==================== CINTA ROJA STREETWEAR (20% OFF) ==================== -->
+    <div id="promo-marquee" onclick="focusPromoCode()" role="button" tabindex="0"
+        title="Tocá para ingresar tu código de descuento"
+        class="hidden w-full bg-brand-red text-white overflow-hidden border-y-2 border-brand-black py-2.5 sm:py-3 cursor-pointer select-none">
+        <div class="marquee-track font-street text-sm sm:text-lg tracking-[0.06em] uppercase">
+            <!-- Bloque 1 -->
+            <div class="flex items-center shrink-0">
+                <span class="mx-4 text-white">20% OFF</span>
+                <span class="mx-1 text-brand-black">✦</span>
+                <span class="mx-4 text-stroke-white">¡APROVECHÁ ESTA OFERTA!</span>
+                <span class="mx-1 text-brand-black">✦</span>
+                <span
+                    class="mx-4 bg-brand-black text-white px-2.5 py-0.5 text-xs sm:text-sm tracking-[0.12em]">LANZAMIENTO
+                    CCS</span>
+                <span class="mx-1 text-brand-black">✦</span>
+                <span class="mx-4 text-white">20% OFF</span>
+                <span class="mx-1 text-brand-black">✦</span>
+                <span class="mx-4 text-stroke-white">¡APROVECHÁ ESTA OFERTA!</span>
+                <span class="mx-1 text-brand-black">✦</span>
+                <span class="mx-4 bg-brand-black text-white px-2.5 py-0.5 text-xs sm:text-sm tracking-[0.12em]">POR
+                    TIEMPO LIMITADO</span>
+                <span class="mx-1 text-brand-black">✦</span>
+            </div>
+            <!-- Bloque 2 (duplicado para loop infinito sin cortes) -->
+            <div class="flex items-center shrink-0" aria-hidden="true">
+                <span class="mx-4 text-white">20% OFF</span>
+                <span class="mx-1 text-brand-black">✦</span>
+                <span class="mx-4 text-stroke-white">¡APROVECHÁ ESTA OFERTA!</span>
+                <span class="mx-1 text-brand-black">✦</span>
+                <span
+                    class="mx-4 bg-brand-black text-white px-2.5 py-0.5 text-xs sm:text-sm tracking-[0.12em]">LANZAMIENTO
+                    CCS</span>
+                <span class="mx-1 text-brand-black">✦</span>
+                <span class="mx-4 text-white">20% OFF</span>
+                <span class="mx-1 text-brand-black">✦</span>
+                <span class="mx-4 text-stroke-white">¡APROVECHÁ ESTA OFERTA!</span>
+                <span class="mx-1 text-brand-black">✦</span>
+                <span class="mx-4 bg-brand-black text-white px-2.5 py-0.5 text-xs sm:text-sm tracking-[0.12em]">POR
+                    TIEMPO LIMITADO</span>
+                <span class="mx-1 text-brand-black">✦</span>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== FILTROS STICKY ==================== -->
     <div id="catalogo" class="sticky top-14 md:top-16 z-30 bg-brand-white/95 backdrop-blur-md border-b border-black/10">
         <div
@@ -334,6 +418,17 @@
             <div>
                 <h3 class="text-xs uppercase tracking-[0.2em] text-brand-sand font-semibold mb-3.5">Contacto</h3>
                 <ul class="space-y-2.5 text-sm text-neutral-400">
+                    <li>
+                        <a href="https://wa.me/5491136786805" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 hover:text-white transition">
+                            <svg class="w-4 h-4 text-brand-sand" fill="none" stroke="currentColor" stroke-width="1.8"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
+                            </svg>
+                            <span>WhatsApp · +54 9 11 3678-6805</span>
+                        </a>
+                    </li>
                     <li>
                         <a href="https://www.instagram.com/ccs.dress/" target="_blank" rel="noopener noreferrer"
                             class="inline-flex items-center gap-2 hover:text-white transition">
@@ -575,10 +670,12 @@
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
                     </svg>
-                    <span>PAGO SEGURO · <span id="cart-total">$0</span></span>
+                    <span>CONTINUAR COMPRA · <span id="cart-total">$0</span></span>
                 </button>
 
                 <div class="flex items-center justify-center flex-wrap gap-1.5 pt-0.5">
+                    <span
+                        class="px-2 py-0.5 border border-neutral-200 rounded text-[9px] font-bold tracking-tight text-emerald-700">WhatsApp</span>
                     <span
                         class="px-2 py-0.5 border border-neutral-200 rounded text-[9px] font-bold tracking-tight text-sky-600">Mercado
                         Pago</span>
@@ -587,21 +684,19 @@
                     <span
                         class="px-2 py-0.5 border border-neutral-200 rounded text-[9px] font-bold tracking-tight text-orange-600">Mastercard</span>
                     <span
-                        class="px-2 py-0.5 border border-neutral-200 rounded text-[9px] font-bold tracking-tight text-blue-600">AMEX</span>
-                    <span
                         class="px-2 py-0.5 border border-neutral-200 rounded text-[9px] font-semibold tracking-tight text-neutral-700">Transferencia</span>
                 </div>
             </div>
         </div>
 
-        <!-- PASO 2: CHECKOUT -->
+        <!-- PASO 2: DATOS DE ENVÍO Y ENVÍO A WHATSAPP -->
         <div id="cart-step-2" class="hidden flex-col h-full">
             <div class="px-5 py-4 border-b border-neutral-200 flex items-center justify-between">
                 <button onclick="backToCartStep()"
                     class="text-xs uppercase tracking-[0.12em] text-neutral-600 hover:text-brand-black flex items-center gap-1">
                     ← Volver
                 </button>
-                <h3 class="text-xs font-bold tracking-[0.12em] uppercase">Datos de envío y pago</h3>
+                <h3 class="text-xs font-bold tracking-[0.12em] uppercase">Confirmar pedido</h3>
                 <button onclick="toggleCart(false)" aria-label="Cerrar"
                     class="p-1 text-neutral-600 hover:text-black">✕</button>
             </div>
@@ -628,7 +723,7 @@
                             class="w-full border border-neutral-300 px-3 py-2 text-xs focus:outline-none focus:border-brand-black" />
                     </div>
                     <div>
-                        <label class="block text-[10px] uppercase tracking-[0.14em] text-neutral-600 mb-1">WhatsApp
+                        <label class="block text-[10px] uppercase tracking-[0.14em] text-neutral-600 mb-1">Tu WhatsApp
                             *</label>
                         <input id="chk-phone" type="tel" required placeholder="11 1234-5678"
                             class="w-full border border-neutral-300 px-3 py-2 text-xs focus:outline-none focus:border-brand-black" />
@@ -642,38 +737,21 @@
                         class="w-full border border-neutral-300 px-3 py-2 text-xs focus:outline-none focus:border-brand-black" />
                 </div>
 
-                <div class="pt-2">
-                    <span class="block text-[10px] uppercase tracking-[0.14em] text-neutral-600 mb-2">Elegí cómo
-                        pagar</span>
-                    <div class="space-y-2">
-                        <label
-                            class="flex items-start gap-2.5 p-3 border border-neutral-300 cursor-pointer has-[:checked]:border-brand-black has-[:checked]:bg-neutral-50">
-                            <input type="radio" name="pay_method" value="mercadopago" checked
-                                class="mt-0.5 accent-black" />
-                            <div class="text-xs">
-                                <span class="font-semibold block">Tarjeta de Crédito / Débito (Mercado Pago)</span>
-                                <span class="text-[11px] text-neutral-500">Te redirige a la pasarela segura para
-                                    ingresar tu tarjeta.</span>
-                            </div>
-                        </label>
-
-                        <label
-                            class="flex items-start gap-2.5 p-3 border border-neutral-300 cursor-pointer has-[:checked]:border-brand-black has-[:checked]:bg-neutral-50">
-                            <input type="radio" name="pay_method" value="whatsapp" class="mt-0.5 accent-black" />
-                            <div class="text-xs">
-                                <span class="font-semibold block">Transferencia / Coordinar por WhatsApp</span>
-                                <span class="text-[11px] text-neutral-500">Enviás tu pedido armado por WhatsApp y te
-                                    pasamos el alias o link.</span>
-                            </div>
-                        </label>
-                    </div>
+                <div class="p-3 bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 space-y-1">
+                    <span class="font-semibold block">Pedido directo por WhatsApp</span>
+                    <p class="text-[11px] text-emerald-800 leading-relaxed">
+                        Al confirmar se abre nuestro WhatsApp con tus prendas, talles y total ya armados para coordinar
+                        transferencia o link de pago.
+                    </p>
                 </div>
 
-                <p id="checkout-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 p-2.5"></p>
-
                 <button id="btn-submit-order" type="submit"
-                    class="w-full py-3.5 bg-brand-black hover:bg-brand-brown text-white text-xs uppercase tracking-[0.18em] font-semibold transition">
-                    Ir a pagar ahora
+                    class="w-full py-3.5 bg-brand-black hover:bg-emerald-800 active:scale-[0.99] text-white text-xs uppercase tracking-[0.18em] font-semibold flex items-center justify-center gap-2 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
+                    </svg>
+                    <span>Enviar pedido por WhatsApp</span>
                 </button>
             </form>
         </div>
@@ -683,10 +761,10 @@
     <script>
         // ---------- CONFIGURACIÓN ----------
         const FREE_SHIPPING_THRESHOLD = 80000;
-        const WHATSAPP_NUMBER = '5491100000000'; // Tu número real (sin + ni espacios)
+        const WHATSAPP_NUMBER = '5491136786805';
 
-        // Promo lanzamiento: dura 2 semanas (19/12/2026 al 02/01/2027)
-        const PROMO_EXPIRES_AT = '2027-01-02T23:59:59-03:00';
+        // Promo lanzamiento: dura 2 semanas (hasta el 04/01/2027)
+        const PROMO_EXPIRES_AT = '2027-01-04T23:59:59-03:00';
         const COUPONS = {
             AMIGOS: { rate: 0.20, expiresAt: PROMO_EXPIRES_AT },
         };
@@ -1073,7 +1151,7 @@
             }
         });
 
-        // ---------- 4. NAVBAR Y BARRA DE LANZAMIENTO ----------
+        // ---------- 4. NAVBAR, BARRA ROJA Y CINTA MARQUEE ----------
         const navbar = document.getElementById('navbar');
         const navbarLogo = document.getElementById('navbar-logo');
 
@@ -1084,24 +1162,42 @@
             heroEl.style.marginTop = window.innerWidth < 768 ? `${headerHeight}px` : '0px';
         }
 
+        function focusPromoCode() {
+            const input = document.getElementById('promo-banner-input');
+            if (input && !getActiveCoupon()) {
+                input.focus();
+                input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
         function renderPromoBanner() {
             const banner = document.getElementById('promo-banner');
+            const marquee = document.getElementById('promo-marquee');
             const formWrap = document.getElementById('promo-form-wrap');
             const activeWrap = document.getElementById('promo-active-wrap');
             const active = getActiveCoupon();
 
             if (!isPromoActive(PROMO_EXPIRES_AT)) {
                 banner.classList.add('hidden');
+                marquee.classList.add('hidden');
                 syncHeaderOffset();
                 return;
             }
 
             banner.classList.remove('hidden');
+            marquee.classList.remove('hidden');
+
             if (active) {
+                banner.classList.remove('bg-brand-red');
+                banner.classList.add('bg-brand-black');
                 formWrap.classList.add('hidden');
                 activeWrap.classList.remove('hidden');
                 document.getElementById('promo-active-code').textContent = active.code;
             } else {
+                banner.classList.add('bg-brand-red');
+                banner.classList.remove('bg-brand-black');
                 formWrap.classList.remove('hidden');
                 activeWrap.classList.add('hidden');
             }
@@ -1120,7 +1216,7 @@
         window.addEventListener('scroll', updateNavbar, { passive: true });
         window.addEventListener('resize', syncHeaderOffset);
 
-        // ---------- 5. SISTEMA CENTRAL DE CUPONES (ACTUALIZA TODA LA TIENDA) ----------
+        // ---------- 5. SISTEMA CENTRAL DE CUPONES ----------
         function activateCoupon(rawCode) {
             const code = rawCode.trim().toUpperCase();
             if (!code) return { ok: false, message: '' };
@@ -1236,13 +1332,13 @@
                     const finalPrice = getFinalPrice(p.price);
 
                     const discountBadge = activeCoupon
-                        ? `<span class="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 bg-emerald-700 text-white text-[9px] sm:text-[10px] uppercase tracking-[0.14em] font-semibold">-${Math.round(activeCoupon.rate * 100)}%</span>`
+                        ? `<span class="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 bg-brand-red text-white font-street text-[9px] sm:text-[10px] uppercase tracking-[0.1em]">-${Math.round(activeCoupon.rate * 100)}%</span>`
                         : '';
 
                     const priceHtml = activeCoupon
                         ? `<div class="flex sm:flex-col items-baseline sm:items-end gap-1.5 sm:gap-0 whitespace-nowrap mt-0.5 sm:mt-0">
                                 <span class="text-[11px] line-through text-neutral-400">${formatARS(p.price)}</span>
-                                <span class="text-xs sm:text-[13px] font-bold text-emerald-700">${formatARS(finalPrice)}</span>
+                                <span class="text-xs sm:text-[13px] font-bold text-brand-red">${formatARS(finalPrice)}</span>
                            </div>`
                         : `<span class="text-xs sm:text-[13px] font-semibold text-brand-black whitespace-nowrap mt-0.5 sm:mt-0">${formatARS(p.price)}</span>`;
 
@@ -1335,8 +1431,8 @@
                 const discounted = getFinalPrice(selectedProduct.price);
                 priceEl.innerHTML = `
                     <span class="line-through text-neutral-400 text-sm font-normal mr-2">${formatARS(selectedProduct.price)}</span>
-                    <span class="text-emerald-700 font-bold">${formatARS(discounted)}</span>
-                    <span class="ml-2 px-1.5 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] uppercase tracking-[0.12em] font-semibold align-middle">-${Math.round(activeCoupon.rate * 100)}% ${activeCoupon.code}</span>
+                    <span class="text-brand-red font-bold">${formatARS(discounted)}</span>
+                    <span class="ml-2 px-1.5 py-0.5 bg-brand-red text-white font-street text-[10px] uppercase tracking-[0.1em] align-middle">-${Math.round(activeCoupon.rate * 100)}% ${activeCoupon.code}</span>
                 `;
             } else {
                 priceEl.textContent = formatARS(selectedProduct.price);
@@ -1528,7 +1624,7 @@
             renderSizeButtons();
         }
 
-        // ---------- 8. CARRITO Y CHECKOUT ----------
+        // ---------- 8. CARRITO Y PEDIDO POR WHATSAPP ----------
         function addSelectedToCart() {
             if (!selectedProduct) return;
             const active = getActiveVariant(selectedProduct, selectedVariantIndex);
@@ -1659,7 +1755,7 @@
                     const linePriceHtml = activeCoupon
                         ? `<div class="text-right whitespace-nowrap">
                                <span class="block text-[10px] line-through text-neutral-400">${formatARS(lineBase)}</span>
-                               <span class="text-xs font-bold text-emerald-700">${formatARS(lineFinal)}</span>
+                               <span class="text-xs font-bold text-brand-red">${formatARS(lineFinal)}</span>
                            </div>`
                         : `<span class="text-xs font-bold text-brand-black whitespace-nowrap">${formatARS(lineBase)}</span>`;
 
@@ -1713,7 +1809,7 @@
 
         function openCheckoutStep() {
             if (cart.length === 0) {
-                alert('Agregá al menos una remera antes de avanzar al pago.');
+                alert('Agregá al menos una remera antes de continuar.');
                 return;
             }
             const totals = getCartTotals();
@@ -1726,7 +1822,6 @@
             }
 
             document.getElementById('checkout-summary-total').textContent = formatARS(totals.total);
-            document.getElementById('checkout-error').classList.add('hidden');
             document.getElementById('cart-step-1').classList.add('hidden');
             document.getElementById('cart-step-2').classList.remove('hidden');
             document.getElementById('cart-step-2').classList.add('flex');
@@ -1738,11 +1833,9 @@
             document.getElementById('cart-step-1').classList.remove('hidden');
         }
 
-        async function submitOrder(event) {
+        function submitOrder(event) {
             event.preventDefault();
-            const errorBox = document.getElementById('checkout-error');
-            const submitBtn = document.getElementById('btn-submit-order');
-            errorBox.classList.add('hidden');
+            if (cart.length === 0) return;
 
             const totals = getCartTotals();
             const activeCoupon = getActiveCoupon();
@@ -1753,58 +1846,37 @@
                 provincia: totals.province,
                 direccion: document.getElementById('chk-address').value.trim(),
             };
-            const method = document.querySelector('input[name="pay_method"]:checked').value;
 
-            if (method === 'whatsapp') {
-                const itemsText = cart
-                    .map((i) => {
-                        const detalle = i.color ? `${i.color} · Talle ${i.size}` : `Talle ${i.size}`;
-                        return `• ${i.name} (${detalle}) x${i.qty} — ${formatARS(i.price * i.qty)}`;
-                    })
-                    .join('\n');
-                const msg = [
-                    `Hola CCS! Quiero confirmar mi pedido:`,
-                    ``,
-                    itemsText,
-                    totals.discount > 0 ? `Descuento (${activeCoupon.code}): -${formatARS(totals.discount)}` : null,
-                    `Envío (${cliente.provincia}): ${totals.shippingCost === 0 ? 'GRATIS' : formatARS(totals.shippingCost)}`,
-                    `*Total: ${formatARS(totals.total)}*`,
-                    ``,
-                    `Nombre: ${cliente.nombre}`,
-                    `Email: ${cliente.email}`,
-                    `Dirección: ${cliente.direccion}`,
-                ].filter(Boolean).join('\n');
+            const itemsText = cart
+                .map((i) => {
+                    const detalle = i.color ? `Color: ${i.color} · Talle: ${i.size}` : `Talle: ${i.size}`;
+                    return `• ${i.name} (${detalle}) x${i.qty} — ${formatARS(i.price * i.qty)}`;
+                })
+                .join('\n');
 
-                window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
-                return;
-            }
+            const msg = [
+                `Hola CCS! Quiero hacer este pedido:`,
+                ``,
+                itemsText,
+                ``,
+                `Subtotal: ${formatARS(totals.subtotal)}`,
+                totals.discount > 0 ? `Descuento (${activeCoupon.code} -${Math.round(activeCoupon.rate * 100)}%): -${formatARS(totals.discount)}` : null,
+                `Envío (${cliente.provincia}): ${totals.shippingCost === 0 ? 'GRATIS' : formatARS(totals.shippingCost)}`,
+                `*Total: ${formatARS(totals.total)}*`,
+                ``,
+                `*Datos de entrega:*`,
+                `Nombre: ${cliente.nombre}`,
+                `WhatsApp: ${cliente.telefono}`,
+                `Email: ${cliente.email}`,
+                `Dirección: ${cliente.direccion}`,
+            ].filter((line) => line !== null).join('\n');
 
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Conectando con Mercado Pago...';
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 
-            try {
-                const res = await fetch('api/crear_preferencia.php', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        cliente,
-                        items: cart,
-                        coupon: activeCoupon?.code || null,
-                        shipping_cost: totals.shippingCost,
-                    }),
-                });
-
-                const data = await res.json();
-                if (data.init_point) {
-                    window.location.href = data.init_point;
-                } else {
-                    throw new Error(data.error || 'No se pudo iniciar el pago.');
-                }
-            } catch (err) {
-                errorBox.textContent = 'Para pagar con tarjeta necesitás subir api/crear_preferencia.php a Hostinger (o probá con la opción WhatsApp mientras tanto).';
-                errorBox.classList.remove('hidden');
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Ir a pagar ahora';
+            if (window.innerWidth < 768) {
+                window.location.href = waUrl;
+            } else {
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
             }
         }
 
